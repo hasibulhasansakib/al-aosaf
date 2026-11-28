@@ -357,6 +357,46 @@ html:has(body.at-page), body.at-page { overflow-x: clip; }
 /* Soft edge where the photo meets the text panel. */
 .at-banner__media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--at-tone-bg, var(--at-bg)) 0%, transparent 22%); }
 .at-banner--left .at-banner__media::before { background: linear-gradient(270deg, var(--at-tone-bg, var(--at-bg)) 0%, transparent 22%); }
+/* Cinematic blend (desktop/tablet): the photo runs under both columns and the panel colour melts into it
+   gradually across the middle, instead of a hard split between a text column and a photo column. */
+@media (min-width: 761px) {
+    .at-sec:not(.at-tone--sand) .at-banner { position: relative; isolation: isolate; overflow: hidden; }
+    .at-sec:not(.at-tone--sand) .at-banner__copy { position: relative; z-index: 3; }
+    .at-sec:not(.at-tone--sand) .at-banner__media { position: absolute; inset: 0; z-index: 0; order: 0; }
+    
+    .at-sec:not(.at-tone--sand) .at-banner__media::before {
+        z-index: 1;
+        background:
+            linear-gradient(90deg,
+                var(--at-tone-bg, var(--at-bg)) 0%,
+                var(--at-tone-bg, var(--at-bg)) 26%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 90%, transparent) 34%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 70%, transparent) 42%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 44%, transparent) 50%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 20%, transparent) 59%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 6%, transparent) 68%,
+                transparent 78%),
+            linear-gradient(180deg, color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 55%, transparent) 0%, transparent 18%, transparent 80%, color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 60%, transparent) 100%);
+    }
+    .at-sec:not(.at-tone--sand) .at-banner--left .at-banner__media::before {
+        background:
+            linear-gradient(270deg,
+                var(--at-tone-bg, var(--at-bg)) 0%,
+                var(--at-tone-bg, var(--at-bg)) 26%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 90%, transparent) 34%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 70%, transparent) 42%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 44%, transparent) 50%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 20%, transparent) 59%,
+                color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 6%, transparent) 68%,
+                transparent 78%),
+            linear-gradient(180deg, color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 55%, transparent) 0%, transparent 18%, transparent 80%, color-mix(in srgb, var(--at-tone-bg, var(--at-bg)) 60%, transparent) 100%);
+    }
+    /* a warm glow behind the headline ties the gold text to the photo's colours */
+    .at-sec:not(.at-tone--sand) .at-banner::after { content: ''; position: absolute; z-index: 2; pointer-events: none; left: 18%; top: 50%; width: 46%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(201, 162, 90, .10), transparent 70%); }
+    .at-sec:not(.at-tone--sand) .at-banner--left::after { left: auto; right: 18%; transform: translate(50%, -50%); }
+    .at-sec:not(.at-tone--sand) .at-banner__img { left: 22%; width: 78%; object-position: center; }
+    .at-sec:not(.at-tone--sand) .at-banner--left .at-banner__img { left: 0; }
+}
 /* White product photos melt into the sand panel. */
 .at-tone--sand .at-banner__media { background: var(--at-sand); }
 .at-tone--sand .at-banner__img { mix-blend-mode: multiply; object-fit: contain; }
