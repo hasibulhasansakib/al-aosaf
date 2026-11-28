@@ -261,8 +261,45 @@
         els.forEach(function (e) { io.observe(e); });
     }
 
+    /* ---------- banner category slides: cross-fade every 6s; a slide shows another product each time it returns ---------- */
+    function bslides(el) {
+        var slides = el.querySelectorAll('.at-bslide');
+        var dots = el.querySelectorAll('.at-bslide__dots [data-go]');
+        var cur = 0, timer = null, visible = true;
+        function setPick(s, k) {
+            var pool; try { pool = JSON.parse(s.getAttribute('data-pool') || '[]'); } catch (e) { return; }
+            if (!pool.length) return;
+            k = ((k % pool.length) + pool.length) % pool.length;
+            s.dataset.at = String(k);
+            var p = pool[k];
+            s.style.setProperty('--img', 'url("' + p.i + '")');
+            var a = s.querySelector('.at-bslide__pick');
+            if (a) { a.href = p.u; a.querySelector('.at-bslide__name').textContent = p.n; a.querySelector('.at-bslide__price').textContent = p.p; }
+        }
+        function next(s) {
+            var at = parseInt(s.dataset.at || '-1', 10);
+            setPick(s, at < 0 ? Math.floor(Math.random() * 99) : at + 1);
+        }
+        slides.forEach(function (s, i) { if (i) next(s); });
+        function go(n) {
+            n = (n + slides.length) % slides.length;
+            if (n === cur) return;
+            next(slides[n]);
+            slides[cur].classList.remove('is-on'); slides[cur].setAttribute('aria-hidden', 'true');
+            slides[n].classList.add('is-on'); slides[n].removeAttribute('aria-hidden');
+            slides.forEach(function (s, i) { s.querySelectorAll('a').forEach(function (a) { if (i === n) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }); });
+            dots.forEach(function (d, i) { if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+            cur = n;
+        }
+        function start() { if (reduce || slides.length < 2) return; clearInterval(timer); timer = setInterval(function () { if (visible && !document.hidden) go(cur + 1); }, 6000); }
+        dots.forEach(function (d) { d.addEventListener('click', function () { go(parseInt(d.getAttribute('data-go'), 10) || 0); start(); }); });
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(el);
+        start();
+    }
+
     ready(function () {
         document.querySelectorAll('[data-atelier]').forEach(function (root) {
+            root.querySelectorAll('[data-bslides]').forEach(bslides);
             root.querySelectorAll('[data-announce]').forEach(announce);
             root.querySelectorAll('[data-hero]').forEach(hero);
             root.querySelectorAll('[data-rail-wrap]').forEach(rail);

@@ -140,6 +140,13 @@ class AtelierSchema {
                     'image'    => ['type' => 'image', 'label' => 'Image', 'default' => 0],
                     'side'     => ['type' => 'select', 'label' => 'Image side', 'options' => ['right' => 'Right', 'left' => 'Left'], 'default' => 'right'],
                     'ends'     => ['type' => 'datetime', 'label' => 'Offer ends (optional, real date only)', 'default' => ''],
+                    'slides'   => ['type' => 'repeater', 'label' => 'Category slides (optional: turns the banner into a self-updating slider)', 'item' => 'Slide', 'fields' => [
+                        'cat'     => ['type' => 'category', 'label' => 'Category (its newest products show here, changing by themselves)', 'default' => 0],
+                        'eyebrow' => ['type' => 'text', 'label' => 'Small label', 'default' => ''],
+                        'title'   => ['type' => 'text', 'label' => 'Title (put a word in <em></em> for gold)', 'default' => '', 'rich' => true],
+                        'text'    => ['type' => 'textarea', 'label' => 'Text', 'default' => ''],
+                        'btn'     => ['type' => 'text', 'label' => 'Button text (opens the category)', 'default' => ''],
+                    ], 'default' => []],
                 ] + self::style('sand'),
             ],
             'look' => [
