@@ -17,7 +17,7 @@ foreach ((array) ($d['slides'] ?? []) as $sl) {
         $meta = wp_get_attachment_metadata($thumb);
         if ((int) ($meta['width'] ?? 0) < 600) continue;
         $price = (float) $p->get_price();
-        $pool[] = ['i' => (string) wp_get_attachment_image_url($thumb, 'large'), 'n' => wp_strip_all_tags($p->get_name()),
+        $pool[] = ['i' => (string) wp_get_attachment_image_url($thumb, 'full'), 'n' => wp_strip_all_tags($p->get_name()),
             'p' => $price > 0 ? '৳' . number_format($price) : '', 'u' => (string) get_permalink($pid)];
         if (count($pool) >= 8) break;
     }
