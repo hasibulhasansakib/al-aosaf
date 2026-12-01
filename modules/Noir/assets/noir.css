@@ -238,3 +238,13 @@ body.aa-noir .aa-cart-drawer a, body.aa-noir .aa-wishlist-dropdown a { color: #1
 body.aa-noir .aa-cart-drawer input, body.aa-noir .aa-cart-drawer .quantity input { color: #1A1712; background: #fff; }
 body.aa-noir .aa-cart-drawer a[href*="checkout"] { background: var(--at-brass); color: #14110C !important; }
 body.aa-noir .aa-cart-drawer a[href*="checkout"] * { color: #14110C !important; }
+/* (the generic content-link colour is more specific than the rules above, so repeat them with the same weight) */
+body.aa-noir:not(.aa-light) .aa-cart-drawer a:not([class]), body.aa-noir.aa-light .aa-cart-drawer a:not([class]),
+body.aa-noir:not(.aa-light) .aa-wishlist-dropdown a:not([class]), body.aa-noir.aa-light .aa-wishlist-dropdown a:not([class]) { color: #1A1712; }
+body.aa-noir .aa-cart-drawer-body .woocommerce-mini-cart__buttons .button.checkout, body.aa-noir .aa-cart-drawer-body .woocommerce-mini-cart__buttons .button.checkout * { color: #14110C !important; }
+body.aa-noir:not(.aa-light) .aa-cart-drawer input, body.aa-noir.aa-light .aa-cart-drawer input { color: #1A1712 !important; background: transparent !important; }
+/* mobile menu drawer is white: dark link text */
+body.aa-noir:not(.aa-light) .aa-offcanvas-menu a:not([class]), body.aa-noir.aa-light .aa-offcanvas-menu a:not([class]),
+body.aa-noir:not(.aa-light) .aa-offcanvas-content a:not([class]), body.aa-noir.aa-light .aa-offcanvas-content a:not([class]),
+body.aa-noir .aa-offcanvas-menu li > a { color: #1A1712; }
+body.aa-noir .aa-offcanvas-menu li > a:hover { color: #8A6A2F; }
