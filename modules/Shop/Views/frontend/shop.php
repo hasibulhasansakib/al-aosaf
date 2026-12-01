@@ -26,6 +26,18 @@ $tags = get_terms([
 <div class="aa-shop-page aa-section">
     <div class="aa-container">
         
+        <?php
+        // The visible shop header is hidden by design; keep ONE real page heading for search engines and screen readers.
+        if (is_search()) {
+            $aa_h1 = 'Search results for "' . $search_query . '"';
+        } elseif (is_product_category() || is_product_tag()) {
+            $aa_h1 = single_term_title('', false);
+        } else {
+            $aa_h1 = 'Shop';
+        }
+        ?>
+        <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"><?php echo esc_html($aa_h1); ?></h1>
+
         <!-- Shop Header Hidden as requested -->
         <!--
         <div class="aa-shop-header">

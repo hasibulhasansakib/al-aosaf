@@ -16,8 +16,8 @@ class HomepageSettingsController extends AbstractController {
     public function enqueueAdminAssets($hook): void {
         if (strpos($hook, 'aa-homepage') !== false) {
             wp_enqueue_media();
-            wp_enqueue_style('aa-admin-homepage-css', AA_PLUGIN_URL . 'modules/Homepage/assets/css/admin-homepage.css', [], time() . rand());
-            wp_enqueue_script('aa-admin-homepage-js', AA_PLUGIN_URL . 'modules/Homepage/assets/js/admin-homepage.js', ['jquery'], time() . rand(), true);
+            wp_enqueue_style('aa-admin-homepage-css', AA_PLUGIN_URL . 'modules/Homepage/assets/css/admin-homepage.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Homepage/assets/css/admin-homepage.css'));
+            wp_enqueue_script('aa-admin-homepage-js', AA_PLUGIN_URL . 'modules/Homepage/assets/js/admin-homepage.js', ['jquery'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Homepage/assets/js/admin-homepage.js'), true);
         }
     }
 

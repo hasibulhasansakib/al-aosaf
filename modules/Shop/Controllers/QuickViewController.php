@@ -11,8 +11,8 @@ class QuickViewController {
     }
 
     public function enqueueAssets() {
-        wp_enqueue_style('aa-quick-view', AA_PLUGIN_URL . 'modules/Shop/assets/css/quick-view.css', [], time());
-        wp_enqueue_script('aa-quick-view', AA_PLUGIN_URL . 'modules/Shop/assets/js/quick-view.js', ['jquery', 'wc-add-to-cart-variation'], time(), true);
+        wp_enqueue_style('aa-quick-view', AA_PLUGIN_URL . 'modules/Shop/assets/css/quick-view.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Shop/assets/css/quick-view.css'));
+        wp_enqueue_script('aa-quick-view', AA_PLUGIN_URL . 'modules/Shop/assets/js/quick-view.js', ['jquery', 'wc-add-to-cart-variation'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Shop/assets/js/quick-view.js'), true);
         wp_localize_script('aa-quick-view', 'aaQuickView', [
             'ajaxurl' => admin_url('admin-ajax.php')
         ]);

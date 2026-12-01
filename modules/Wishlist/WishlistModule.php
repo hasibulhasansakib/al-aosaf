@@ -18,8 +18,8 @@ class WishlistModule implements ModuleInterface {
     }
 
     public function enqueueAssets(): void {
-        wp_enqueue_style('aa-wishlist-css', AA_PLUGIN_URL . 'modules/Wishlist/assets/css/wishlist.css', [], time() . rand());
-        wp_enqueue_script('aa-wishlist-js', AA_PLUGIN_URL . 'modules/Wishlist/assets/js/wishlist.js', ['jquery'], time() . rand(), true);
+        wp_enqueue_style('aa-wishlist-css', AA_PLUGIN_URL . 'modules/Wishlist/assets/css/wishlist.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Wishlist/assets/css/wishlist.css'));
+        wp_enqueue_script('aa-wishlist-js', AA_PLUGIN_URL . 'modules/Wishlist/assets/js/wishlist.js', ['jquery'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Wishlist/assets/js/wishlist.js'), true);
         
         wp_localize_script('aa-wishlist-js', 'aa_wishlist_ajax', [
             'ajax_url' => admin_url('admin-ajax.php'),

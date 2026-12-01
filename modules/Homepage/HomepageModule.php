@@ -24,8 +24,8 @@ class HomepageModule implements ModuleInterface {
         wp_enqueue_script('swiper-js', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', [], '11.0.5', true);
 
         // Enqueue Custom Assets
-        wp_enqueue_style('aa-homepage-css', AA_PLUGIN_URL . 'modules/Homepage/assets/css/homepage.css', ['swiper-css'], time() . rand());
-        wp_enqueue_script('aa-homepage-js', AA_PLUGIN_URL . 'modules/Homepage/assets/js/homepage.js', ['jquery', 'swiper-js'], time() . rand(), true);
+        wp_enqueue_style('aa-homepage-css', AA_PLUGIN_URL . 'modules/Homepage/assets/css/homepage.css', ['swiper-css'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Homepage/assets/css/homepage.css'));
+        wp_enqueue_script('aa-homepage-js', AA_PLUGIN_URL . 'modules/Homepage/assets/js/homepage.js', ['jquery', 'swiper-js'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Homepage/assets/js/homepage.js'), true);
     }
 
     public function getModuleId(): string {

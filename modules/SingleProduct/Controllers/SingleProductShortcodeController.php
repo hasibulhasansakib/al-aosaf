@@ -14,8 +14,8 @@ class SingleProductShortcodeController extends AbstractController {
 
     public function enqueueAssets(): void {
         // Register assets, enqueue them only when shortcode is used
-        wp_register_style('aa-single-product-css', AA_PLUGIN_URL . 'modules/SingleProduct/assets/css/single-product.css', [], time());
-        wp_register_script('aa-single-product-js', AA_PLUGIN_URL . 'modules/SingleProduct/assets/js/single-product.js', ['jquery'], time(), true);
+        wp_register_style('aa-single-product-css', AA_PLUGIN_URL . 'modules/SingleProduct/assets/css/single-product.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/SingleProduct/assets/css/single-product.css'));
+        wp_register_script('aa-single-product-js', AA_PLUGIN_URL . 'modules/SingleProduct/assets/js/single-product.js', ['jquery'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/SingleProduct/assets/js/single-product.js'), true);
         
         // Ensure standard wc scripts are loaded (for variation swatches, add to cart etc.)
         if (function_exists('is_product') && is_product()) {

@@ -165,3 +165,76 @@ body.aa-noir .aa-widget { background: transparent; border: 0; border-radius: 0; 
 body.aa-noir .aa-widget-title { border-bottom-color: var(--at-brass); }
 body.aa-noir .aa-mobile-filter-close { color: var(--at-text); }
 body.aa-noir .aa-filter-list input[type=checkbox], body.aa-noir .aa-filter-list input[type=radio] { accent-color: var(--at-brass); }
+
+/* product descriptions carry inline text colours picked for a white page: make them readable on black */
+body.aa-noir:not(.aa-light) .aa-product-short-description [style*="color"],
+body.aa-noir:not(.aa-light) .aa-tab-panel [style*="color"] { color: var(--at-text) !important; }
+body.aa-noir:not(.aa-light) .aa-product-short-description [style*="993300"],
+body.aa-noir:not(.aa-light) .aa-tab-panel [style*="993300"] { color: #E39A78 !important; }
+
+/* light pages (About, Contact, cart...): darker brass for small accent text, dark text on brass buttons */
+body.aa-noir.aa-light .aa-section-tag, body.aa-noir.aa-light [class*="eyebrow"] { color: #8A6A2F !important; }
+body.aa-noir.aa-light .aa-btn, body.aa-noir.aa-light .aa-cta-btn, body.aa-noir.aa-light .aa-btn *, body.aa-noir.aa-light .aa-cta-btn * { color: #14110C !important; }
+body.aa-noir.aa-light .aa-btn:not(.aa-btn-outline), body.aa-noir.aa-light .aa-cta-btn { background: var(--at-brass); border-color: var(--at-brass); }
+
+/* footer on the light pages: same look as everywhere, no white strip under it */
+body.aa-noir.aa-light .aa-nf__links a, body.aa-noir.aa-light .aa-nf__list a, body.aa-noir.aa-light .aa-nf a.aa-nf__hot { color: var(--at-text); }
+body.aa-noir.aa-light .aa-nf__links a:hover, body.aa-noir.aa-light .aa-nf__list a:hover { color: var(--at-brass); }
+body.aa-noir.aa-light .aa-nf .aa-nf__hot-n { color: var(--at-brass); }
+body.aa-noir.aa-light .aa-nf p, body.aa-noir.aa-light .aa-nf li { color: inherit; }
+body.aa-noir.aa-light { padding-bottom: 0 !important; }
+
+/* dark call-out boxes on light pages keep light text */
+body.aa-noir.aa-light .aa-cta-box h1, body.aa-noir.aa-light .aa-cta-box h2, body.aa-noir.aa-light .aa-cta-box h3 { color: #fff; }
+body.aa-noir.aa-light .aa-cta-box p { color: rgba(255,255,255,.78); }
+/* WhatsApp help button: darker green so white text is readable */
+body.aa-noir .aa-help-btn.aa-wa, body.aa-noir a.aa-help-btn[href*="wa.me"], body.aa-noir a.aa-help-btn[href*="whatsapp"] { background: #128C4E; color: #fff; }
+
+/* light pages: ordinary buttons (log in, register, update cart...) are solid brass with dark text, never transparent */
+body.aa-noir.aa-light .woocommerce a.button:not(.alt), body.aa-noir.aa-light .woocommerce button.button:not(.alt),
+body.aa-noir.aa-light .woocommerce-button, body.aa-noir.aa-light .aa-login-register-container button[type=submit] {
+    background: var(--at-brass) !important; color: #14110C !important; border: 1px solid var(--at-brass) !important; border-radius: 10px !important; font-weight: 600 !important;
+}
+body.aa-noir.aa-light .woocommerce a.button:not(.alt):hover, body.aa-noir.aa-light .woocommerce button.button:not(.alt):hover, body.aa-noir.aa-light .woocommerce-button:hover {
+    background: var(--at-brass-2) !important; border-color: var(--at-brass-2) !important; color: #14110C !important;
+}
+body.aa-noir.aa-light .aa-tab-btn.active, body.aa-noir.aa-light .aa-tab-btn[aria-selected=true] { color: #8A6A2F; border-color: #8A6A2F; }
+
+body.aa-noir.aa-light .aa-tab-btn.active { color: #8A6A2F !important; border-bottom-color: #8A6A2F !important; }
+
+/* store notices ("added to your cart · View cart") */
+body.aa-noir .woocommerce-message a, body.aa-noir .woocommerce-info a, body.aa-noir .woocommerce-error a { color: var(--at-brass); font-weight: 600; text-decoration: none; }
+body.aa-noir.aa-light .woocommerce-message a, body.aa-noir.aa-light .woocommerce-info a { color: #8A6A2F; }
+body.aa-noir:not(.aa-light) .woocommerce-message, body.aa-noir:not(.aa-light) .woocommerce-info { padding: 14px 18px; border-radius: var(--at-r); border: 1px solid var(--at-line); margin: 12px auto; max-width: var(--at-max); }
+
+/* quick-view popup (shop): dark like the rest */
+body.aa-noir .aa-qv-content-wrapper { background: var(--at-s1); color: var(--at-text); border: 1px solid var(--at-line-2); box-shadow: 0 30px 70px rgba(0,0,0,.6); }
+body.aa-noir .aa-qv-overlay { background: rgba(8,7,5,.78); }
+body.aa-noir .aa-qv-close { background: var(--at-s2); color: var(--at-text); border: 1px solid var(--at-line); }
+body.aa-noir .aa-qv-compact-title, body.aa-noir .aa-qv-content-wrapper h3 { color: var(--at-text); }
+body.aa-noir .aa-qv-content-wrapper .price, body.aa-noir .aa-qv-content-wrapper .price .amount, body.aa-noir .aa-qv-content-wrapper ins { color: var(--at-brass); text-decoration: none; }
+body.aa-noir .aa-qv-content-wrapper del, body.aa-noir .aa-qv-content-wrapper del .amount { color: var(--at-muted); }
+body.aa-noir .aa-qv-content-wrapper label, body.aa-noir .aa-qv-content-wrapper .label { color: var(--at-muted); }
+body.aa-noir .aa-qv-content-wrapper table.variations, body.aa-noir .aa-qv-content-wrapper table.variations td, body.aa-noir .aa-qv-content-wrapper table.variations th { background: transparent; border-color: var(--at-line); color: var(--at-text); }
+body.aa-noir .aa-qv-swatch-btn { background: var(--at-s2); color: var(--at-text); border: 1px solid var(--at-line-2); border-radius: 10px; }
+body.aa-noir .aa-qv-swatch-btn:hover { border-color: var(--at-brass); color: var(--at-brass); }
+body.aa-noir .aa-qv-swatch-btn.active, body.aa-noir .aa-qv-swatch-btn.selected, body.aa-noir .aa-qv-swatch-btn[aria-pressed=true] { background: var(--at-brass); color: #14110C; border-color: var(--at-brass); }
+body.aa-noir .aa-qv-content-wrapper a.reset_variations { color: var(--at-brass); }
+body.aa-noir .aa-qv-content-wrapper select { background: var(--at-s2); color: var(--at-text); border: 1px solid var(--at-line-2); }
+
+/* checkout: the button text must be dark on brass (checkout stylesheet forces white with a more specific rule) */
+html body.aa-noir.woocommerce-checkout #payment #place_order, html body.aa-noir.woocommerce-checkout #payment #place_order *,
+html body.aa-noir #payment .place-order button, html body.aa-noir #payment .place-order button * { color: #14110C !important; }
+/* progress step labels on the light work area */
+body.aa-noir.aa-light .aa-step-title { color: #6B7280; }
+body.aa-noir.aa-light .is-complete .aa-step-title { color: #8A6A2F; }
+body.aa-noir.aa-light .is-active .aa-step-title { color: #1A1712; }
+
+/* white pop-overs (cart drawer, wishlist dropdown, search suggestions) keep dark text, whatever the page colour is */
+body.aa-noir .aa-cart-drawer, body.aa-noir .aa-wishlist-dropdown, body.aa-noir .aa-search-suggestions { color: #1A1712; }
+body.aa-noir .aa-cart-drawer h1, body.aa-noir .aa-cart-drawer h2, body.aa-noir .aa-cart-drawer h3, body.aa-noir .aa-cart-drawer h4, body.aa-noir .aa-cart-drawer h5,
+body.aa-noir .aa-wishlist-dropdown h1, body.aa-noir .aa-wishlist-dropdown h2, body.aa-noir .aa-wishlist-dropdown h3, body.aa-noir .aa-wishlist-dropdown h4, body.aa-noir .aa-wishlist-dropdown h5 { color: #1A1712; }
+body.aa-noir .aa-cart-drawer a, body.aa-noir .aa-wishlist-dropdown a { color: #1A1712; }
+body.aa-noir .aa-cart-drawer input, body.aa-noir .aa-cart-drawer .quantity input { color: #1A1712; background: #fff; }
+body.aa-noir .aa-cart-drawer a[href*="checkout"] { background: var(--at-brass); color: #14110C !important; }
+body.aa-noir .aa-cart-drawer a[href*="checkout"] * { color: #14110C !important; }

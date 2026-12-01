@@ -30,8 +30,8 @@ class ShopController {
             wp_enqueue_script('jquery-ui-slider');
             wp_enqueue_script('wc-jquery-ui-touchpunch'); // For mobile touch support on sliders
 
-            wp_enqueue_style('aa-shop-css', AA_PLUGIN_URL . 'modules/Shop/assets/css/shop.css', [], time());
-            wp_enqueue_script('aa-shop-js', AA_PLUGIN_URL . 'modules/Shop/assets/js/shop.js', ['jquery'], time(), true);
+            wp_enqueue_style('aa-shop-css', AA_PLUGIN_URL . 'modules/Shop/assets/css/shop.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Shop/assets/css/shop.css'));
+            wp_enqueue_script('aa-shop-js', AA_PLUGIN_URL . 'modules/Shop/assets/js/shop.js', ['jquery'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Shop/assets/js/shop.js'), true);
 
             wp_localize_script('aa-shop-js', 'aaShopAjax', [
                 'ajax_url' => admin_url('admin-ajax.php'),

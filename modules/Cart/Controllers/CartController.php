@@ -19,8 +19,8 @@ class CartController {
 
     public function enqueueAssets() {
         if (is_cart()) {
-            wp_enqueue_style('aa-cart-css', AA_PLUGIN_URL . 'modules/Cart/assets/css/cart.css', [], time());
-            wp_enqueue_script('aa-cart-js', AA_PLUGIN_URL . 'modules/Cart/assets/js/cart.js', ['jquery'], time(), true);
+            wp_enqueue_style('aa-cart-css', AA_PLUGIN_URL . 'modules/Cart/assets/css/cart.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Cart/assets/css/cart.css'));
+            wp_enqueue_script('aa-cart-js', AA_PLUGIN_URL . 'modules/Cart/assets/js/cart.js', ['jquery'], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Cart/assets/js/cart.js'), true);
         }
     }
 }

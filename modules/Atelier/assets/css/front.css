@@ -673,3 +673,7 @@ body.at-page .aa-footer-wrapper { display: none !important; }
     .at-foot__row { flex-direction: column; gap: 14px; }
     .at-foot__links, .at-foot__contact { justify-content: center; }
 }
+
+/* solid buttons keep their own text colour (the generic .at-root a rule used to turn it light on brass) */
+.at-root .at-btn--solid { color: #14110C; }
+.at-root .at-tone--sand .at-btn--solid { color: var(--at-sand); }

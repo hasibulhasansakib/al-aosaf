@@ -8,8 +8,15 @@ use Alaosaf\Base\AbstractController;
 class AccountController extends AbstractController {
     
     public function init(): void {
-        // Force enable WooCommerce account functionality
-        add_filter('woocommerce_is_account_page', '__return_true');
+        // WooCommerce account functionality is forced on for the My Account page (and its endpoints) only.
+        // It used to be forced on EVERY page, which made every page load the account CSS/JS (password-strength meter, zxcvbn...).
+        add_filter('woocommerce_is_account_page', static function ($is) {
+            if ($is) {
+                return true;
+            }
+            $id = (int) get_queried_object_id();
+            return $id > 0 && function_exists('wc_get_page_id') && $id === (int) wc_get_page_id('myaccount');
+        });
         
         // Disable default WooCommerce account styling completely
         add_filter('woocommerce_enqueue_styles', function($styles) {
@@ -52,12 +59,14 @@ class AccountController extends AbstractController {
     }
 
     public function enqueueAccountStyles(): void {
-        if (is_account_page() || has_shortcode(get_post()->post_content, 'aa_custom_dashboard')) {
+        $post = get_post();
+        if (is_account_page() || ($post && has_shortcode((string) $post->post_content, 'aa_custom_dashboard'))) {
+            $f = AA_PLUGIN_DIR . 'modules/Account/assets/css/account-ui.css';
             wp_enqueue_style(
                 'aa-account-ui',
                 AA_PLUGIN_URL . 'modules/Account/assets/css/account-ui.css',
                 [],
-                time() // Disable caching for development
+                (string) @filemtime($f) // changes only when the file changes, so browsers can cache it
             );
         }
     }

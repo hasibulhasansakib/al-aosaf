@@ -33,13 +33,13 @@ class CheckoutProgressController {
 
     public function enqueueAssets() {
         if (is_cart() || is_checkout() || is_checkout_pay_page() || is_order_received_page()) {
-            wp_enqueue_style('aa-checkout-progress-css', AA_PLUGIN_URL . 'modules/Checkout/assets/css/checkout-progress.css', [], time());
+            wp_enqueue_style('aa-checkout-progress-css', AA_PLUGIN_URL . 'modules/Checkout/assets/css/checkout-progress.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Checkout/assets/css/checkout-progress.css'));
         }
         if (is_checkout() && !is_order_received_page()) {
-            wp_enqueue_style('aa-checkout-ui', AA_PLUGIN_URL . 'modules/Checkout/assets/css/checkout-ui-v2.css', [], time());
+            wp_enqueue_style('aa-checkout-ui', AA_PLUGIN_URL . 'modules/Checkout/assets/css/checkout-ui-v2.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Checkout/assets/css/checkout-ui-v2.css'));
         }
         if (is_order_received_page()) {
-            wp_enqueue_style('aa-thankyou-ui', AA_PLUGIN_URL . 'modules/Checkout/assets/css/thankyou-ui.css', [], time());
+            wp_enqueue_style('aa-thankyou-ui', AA_PLUGIN_URL . 'modules/Checkout/assets/css/thankyou-ui.css', [], (string) @filemtime(AA_PLUGIN_DIR . 'modules/Checkout/assets/css/thankyou-ui.css'));
         }
     }
 

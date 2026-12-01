@@ -75,5 +75,5 @@ $showChips = $s['filters'] && count($cats) > 1;
             <?php endif; ?>
         <?php endif; ?>
     </section>
-    <?php $v->footer('dark'); ?>
+    <?php if (!\Alaosaf\Modules\Noir\NoirModule::active()) { $v->footer('dark'); } ?>
 </div>

@@ -61,6 +61,13 @@ class NoirModule implements ModuleInterface {
             }
             return $c;
         });
+        // Checkout errors in plain Bangla ("Billing আপনার নাম is a required field." -> "আপনার নাম দিতে হবে।")
+        add_filter('woocommerce_checkout_required_field_notice', static function ($notice, $label) {
+            $label = trim((string) preg_replace('/^(Billing|Shipping)\s+/u', '', wp_strip_all_tags((string) $label)));
+            return $label !== '' ? $label . ' দিতে হবে।' : $notice;
+        }, 10, 2);
+        add_action('wp_head', [$this, 'seoHead'], 3);
+        add_action('wp_footer', [$this, 'productSchema'], 5);
         add_action('wp_enqueue_scripts', [$this, 'assets'], 40);
         add_action('wp_footer', [$this, 'footer'], 5);
 
@@ -88,6 +95,54 @@ class NoirModule implements ModuleInterface {
         add_action('wp_head', static function (): void {
             echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n" . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
         }, 1);
+    }
+
+    /** Shop / category pages had no description and no canonical URL (filters like ?orderby= made many duplicates). */
+    public function seoHead(): void {
+        if (defined('WPSEO_VERSION') || defined('RANK_MATH_VERSION') || !function_exists('is_shop')) {
+            return;
+        }
+        $canonical = '';
+        $desc = '';
+        if (is_product_category() || is_product_tag()) {
+            $t = get_queried_object();
+            if ($t instanceof \WP_Term) {
+                $canonical = (string) get_term_link($t);
+                $desc = trim(wp_strip_all_tags((string) term_description($t->term_id)));
+                if ($desc === '') {
+                    $desc = $t->name . ' — Aosaf থেকে কিনুন অরিজিনাল ও প্রিমিয়াম মানের পণ্য। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি, হাতে পেয়ে চেক করে টাকা দিন।';
+                }
+            }
+        } elseif (is_shop() && !is_search()) {
+            $canonical = (string) wc_get_page_permalink('shop');
+            $desc = 'Aosaf-এর সব পণ্য: প্রিমিয়াম পাঞ্জাবি, অরিজিনাল ঘড়ি ও মেনস ফ্যাশন। সারা বাংলাদেশে ক্যাশ অন ডেলিভারি।';
+        } elseif (is_search()) {
+            echo '<meta name="robots" content="noindex,follow">' . "\n";
+        }
+        // filtered / sorted views already get a canonical (and noindex) from hs-seo-fixes: never print a second one
+        if ($canonical !== '' && !(function_exists('hs_seo_is_filtered') && hs_seo_is_filtered())) {
+            $paged = (int) get_query_var('paged');
+            if ($paged > 1) {
+                $canonical = trailingslashit($canonical) . 'page/' . $paged . '/';
+            }
+            echo '<link rel="canonical" href="' . esc_url($canonical) . '">' . "\n";
+        }
+        if ($desc !== '') {
+            echo '<meta name="description" content="' . esc_attr(mb_substr($desc, 0, 300)) . '">' . "\n";
+        }
+    }
+
+    /** The custom product template skips WooCommerce's own hook, so no Product structured data was printed. */
+    public function productSchema(): void {
+        if (!function_exists('is_product') || !is_product() || !function_exists('WC') || !WC()->structured_data) {
+            return;
+        }
+        $product = wc_get_product(get_queried_object_id());
+        if (!$product) {
+            return;
+        }
+        $GLOBALS['product'] = $product;
+        WC()->structured_data->generate_product_data(); // WooCommerce prints it later in wp_footer (priority 10)
     }
 
     public function assets(): void {
