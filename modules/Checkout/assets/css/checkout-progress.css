@@ -130,7 +130,7 @@
     left: 0;
     height: 100%;
     width: 100%;
-    background: linear-gradient(90deg, #f38624, #f59e42); /* Premium gradient */
+    background: linear-gradient(90deg, var(--aa-primary, #f38624), var(--aa-primary-hover, #f59e42)); /* Premium gradient */
     border-radius: 4px;
     animation: loadLine 0.6s ease-out forwards;
 }
@@ -166,16 +166,16 @@
 }
 
 .aa-progress-step.is-active .aa-step-icon {
-    border-color: #f38624;
+    border-color: var(--aa-primary, #f38624);
     color: #fff;
-    background: #f38624;
-    box-shadow: 0 0 0 6px rgba(243, 134, 36, 0.15); /* Stronger glow to show it is active */
+    background: var(--aa-primary, #f38624);
+    box-shadow: 0 0 0 6px rgba(201, 169, 110, 0.15); /* Stronger glow to show it is active */
     transform: scale(1.1); /* Slightly larger */
 }
 
 .aa-progress-step.is-complete .aa-step-icon {
-    border-color: #f38624;
-    background: #f38624;
+    border-color: var(--aa-primary, #f38624);
+    background: var(--aa-primary, #f38624);
     color: #fff;
 }
 
@@ -219,10 +219,10 @@
     color: #6b7280;
 }
 .aa-progress-step.is-complete .aa-step-title {
-    color: #f38624;
+    color: var(--aa-primary, #f38624);
 }
 .aa-progress-step.is-complete .aa-step-desc {
-    color: #f38624;
+    color: var(--aa-primary, #f38624);
 }
 
 /* Mobile Responsiveness */

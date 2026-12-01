@@ -103,7 +103,7 @@ table.woocommerce-table--order-details tbody td.woocommerce-table__product-name 
     transition: color 0.3s ease !important;
 }
 table.woocommerce-table--order-details tbody td.woocommerce-table__product-name a:hover {
-    color: #f38624 !important;
+    color: var(--aa-primary, #f38624) !important;
 }
 table.woocommerce-table--order-details tbody td.woocommerce-table__product-name strong.product-quantity {
     color: #9ca3af !important;
@@ -182,7 +182,7 @@ table.woocommerce-table--order-details tfoot tr.order_total td {
 .aa-order-confirmation-notice {
     background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%) !important;
     border: 1px solid #fed7aa !important;
-    border-left: 4px solid #f38624 !important;
+    border-left: 4px solid var(--aa-primary, #f38624) !important;
     border-radius: 16px !important;
     padding: 25px 30px !important;
     margin: 40px auto 50px auto !important;
@@ -190,12 +190,12 @@ table.woocommerce-table--order-details tfoot tr.order_total td {
     display: flex !important;
     align-items: center !important;
     gap: 20px !important;
-    box-shadow: 0 10px 30px rgba(243, 134, 36, 0.08) !important;
+    box-shadow: 0 10px 30px rgba(201, 169, 110, 0.08) !important;
     transform: translateY(0);
     transition: all 0.3s ease;
 }
 .aa-order-confirmation-notice:hover {
-    box-shadow: 0 15px 40px rgba(243, 134, 36, 0.12) !important;
+    box-shadow: 0 15px 40px rgba(201, 169, 110, 0.12) !important;
     transform: translateY(-2px);
 }
 .aa-notice-icon {
@@ -207,8 +207,8 @@ table.woocommerce-table--order-details tfoot tr.order_total td {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    color: #f38624 !important;
-    box-shadow: 0 4px 15px rgba(243, 134, 36, 0.15) !important;
+    color: var(--aa-primary, #f38624) !important;
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.15) !important;
 }
 .aa-notice-icon svg {
     width: 28px !important;
@@ -289,10 +289,10 @@ table.woocommerce-table--order-details tfoot tr.order_total td {
     transition: all 0.3s ease !important;
 }
 .aa-btn-download-invoice:hover {
-    background: #f38624 !important;
+    background: var(--aa-primary, #f38624) !important;
     color: #fff !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 20px rgba(243, 134, 36, 0.2) !important;
+    box-shadow: 0 6px 20px rgba(201, 169, 110, 0.2) !important;
 }
 
 /* 10. Hide Ugly Payment Instructions & Notices */
@@ -386,7 +386,7 @@ ul.woocommerce-order-overview,
 }
 .aa-delivery-icon {
     background: #fff7ed !important;
-    color: #f38624 !important;
+    color: var(--aa-primary, #f38624) !important;
     width: 40px !important;
     height: 40px !important;
     border-radius: 50% !important;
@@ -394,7 +394,7 @@ ul.woocommerce-order-overview,
     align-items: center !important;
     justify-content: center !important;
     flex-shrink: 0 !important;
-    box-shadow: 0 4px 10px rgba(243, 134, 36, 0.1) !important;
+    box-shadow: 0 4px 10px rgba(201, 169, 110, 0.1) !important;
 }
 .aa-delivery-info span {
     display: block !important;
@@ -444,7 +444,7 @@ ul.woocommerce-order-overview,
 .aa-qty-pill {
     display: inline-block !important;
     background: #fff7ed !important;
-    color: #f38624 !important;
+    color: var(--aa-primary, #f38624) !important;
     font-size: 12px !important;
     font-weight: 800 !important;
     padding: 2px 8px !important;

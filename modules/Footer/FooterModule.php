@@ -21,8 +21,10 @@ class FooterModule implements ModuleInterface {
     }
 
     public function enqueueAssets(): void {
-        wp_enqueue_style('aa-footer-css', AA_PLUGIN_URL . 'modules/Footer/assets/css/footer.css', [], time() . rand());
-        wp_enqueue_script('aa-footer-js', AA_PLUGIN_URL . 'modules/Footer/assets/js/footer.js', ['jquery'], time() . rand(), true);
+        $base = AA_PLUGIN_DIR . 'modules/Footer/assets/';
+        // a fixed version lets the browser cache the files (they used to get a new random version on every page load)
+        wp_enqueue_style('aa-footer-css', AA_PLUGIN_URL . 'modules/Footer/assets/css/footer.css', [], (string) @filemtime($base . 'css/footer.css'));
+        wp_enqueue_script('aa-footer-js', AA_PLUGIN_URL . 'modules/Footer/assets/js/footer.js', ['jquery'], (string) @filemtime($base . 'js/footer.js'), true);
     }
 
     private function seedDefaults(): void {

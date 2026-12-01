@@ -199,7 +199,7 @@ a.aa-stat-card:hover {
 .aa-stat-icon.blue { background: #eff6ff; color: #C8A15A; }
 .aa-stat-icon.green { background: #f0fdf4; color: #22c55e; }
 .aa-stat-icon.purple { background: #faf5ff; color: #a855f7; }
-.aa-stat-icon.orange { background: #fff7ed; color: #f97316; }
+.aa-stat-icon.orange { background: #fff7ed; color: var(--aa-primary, #f97316); }
 
 .aa-stat-info {
     display: flex;
@@ -427,7 +427,7 @@ body.woocommerce-account {
 
 /* Sidebar Buttons Polish */
 .aa-sidebar-nav ul li a.aa-btn-shop-now {
-    background: linear-gradient(135deg, #f38624 0%, #d97706 100%);
+    background: linear-gradient(135deg, var(--aa-primary, #f38624) 0%, var(--aa-primary-hover, #d97706) 100%);
     color: #ffffff !important;
     display: flex;
     align-items: center;
@@ -435,7 +435,7 @@ body.woocommerce-account {
     text-align: center;
     font-weight: 700;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(243, 134, 36, 0.3);
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.3);
     border: none;
     padding: 15px 20px;
 }
@@ -446,8 +446,8 @@ body.woocommerce-account {
 
 .aa-sidebar-nav ul li a.aa-btn-shop-now:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(243, 134, 36, 0.4);
-    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4);
+    background: linear-gradient(135deg, var(--aa-primary-hover, #ea580c) 0%, #c2410c 100%);
 }
 
 .aa-sidebar-nav ul li a.aa-btn-back-home {

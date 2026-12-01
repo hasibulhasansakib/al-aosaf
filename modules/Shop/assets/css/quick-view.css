@@ -81,7 +81,7 @@
     height: 40px;
 }
 .aa-qv-loader .aa-spinner .path {
-    stroke: #f97316;
+    stroke: var(--aa-primary, #f97316);
     stroke-linecap: round;
     animation: dash 1.5s ease-in-out infinite;
 }
@@ -130,7 +130,7 @@
 
 .aa-qv-compact-price {
     font-size: 15px;
-    color: #f97316;
+    color: var(--aa-primary, #f97316);
     font-weight: 700;
 }
 .aa-qv-compact-price del {
@@ -186,10 +186,10 @@
     background: #f8fafc;
 }
 .aa-qv-swatch-btn.selected {
-    border-color: #f97316;
+    border-color: var(--aa-primary, #f97316);
     background: #fff7ed;
-    color: #ea580c;
-    box-shadow: 0 0 0 1px #f97316;
+    color: var(--aa-primary-hover, #ea580c);
+    box-shadow: 0 0 0 1px var(--aa-primary, #f97316);
 }
 
 /* Quantity & Button */

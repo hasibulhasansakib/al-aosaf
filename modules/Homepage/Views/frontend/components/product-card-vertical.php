@@ -2,11 +2,13 @@
 if (!defined('ABSPATH')) exit; 
 global $product;
 
-$regular_price = $product->get_regular_price();
-$sale_price = $product->get_sale_price();
+$regular_price = $product->is_type('variable') ? $product->get_variation_regular_price('min') : $product->get_regular_price();
+$sale_price = $product->is_type('variable') ? $product->get_variation_sale_price('min') : $product->get_sale_price();
+// strike a "was" price only when it really is higher than what the customer pays (variable products used to show 0.00)
+$show_was = $regular_price !== '' && (float) $regular_price > (float) $product->get_price();
 $save_percentage = 0;
 
-if ($product->is_on_sale() && $regular_price && $sale_price) {
+if ($show_was && $sale_price) {
     $save_percentage = round(((floatval($regular_price) - floatval($sale_price)) / floatval($regular_price)) * 100, 1);
 }
 ?>
@@ -46,7 +48,7 @@ if ($product->is_on_sale() && $regular_price && $sale_price) {
         
         <div class="aa-product-card-v-price-box">
             <span class="aa-product-card-v-price"><?php echo wc_price($product->get_price()); ?></span>
-            <?php if ($product->is_on_sale()): ?>
+            <?php if ($show_was): ?>
                 <span class="aa-product-card-v-regular-price"><del><?php echo wc_price($regular_price); ?></del></span>
             <?php endif; ?>
         </div>

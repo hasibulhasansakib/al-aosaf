@@ -40,6 +40,7 @@ class ModuleRegistry {
             $activeModules[] = \Alaosaf\Modules\Invoice\InvoiceModule::class;
             $activeModules[] = \Alaosaf\Modules\Atelier\AtelierModule::class;
             $activeModules[] = \Alaosaf\Modules\Deals\DealsModule::class;
+            $activeModules[] = \Alaosaf\Modules\Noir\NoirModule::class;
         } else {
             // Mock Account shortcode to output blank
             add_shortcode('aa_custom_dashboard', '__return_empty_string');

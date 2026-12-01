@@ -221,7 +221,9 @@ class AtelierFrontController {
             $id = !empty($d['anchor']) ? sanitize_title($d['anchor']) : 'at-' . $sec['id'];
             echo '<section class="' . esc_attr($cls) . '" id="' . esc_attr($id) . '">' . $inner . '</section>';
         }
-        $v->footer($lastTone ?? 'sand');
+        if (!\Alaosaf\Modules\Noir\NoirModule::active()) {
+            $v->footer($lastTone ?? 'sand'); // slim footer; the Noir footer replaces it when Noir is on
+        }
         echo '</div>';
         remove_filter('wc_get_price_decimals', $noDecimals, 99);
         return (string) ob_get_clean();

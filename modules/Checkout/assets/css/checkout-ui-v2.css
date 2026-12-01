@@ -97,8 +97,8 @@ body .woocommerce-checkout .form-row textarea {
 .woocommerce-checkout .form-row select:focus,
 .woocommerce-checkout .form-row textarea:focus {
     background: #fff !important;
-    border-color: #f38624 !important;
-    box-shadow: 0 0 0 4px rgba(243, 134, 36, 0.1) !important;
+    border-color: var(--aa-primary, #f38624) !important;
+    box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1) !important;
     outline: none !important;
 }
 
@@ -114,8 +114,8 @@ body .woocommerce-checkout .form-row textarea {
 }
 .woocommerce-checkout .select2-container--default.select2-container--focus .select2-selection--single {
     background: #fff !important;
-    border-color: #f38624 !important;
-    box-shadow: 0 0 0 4px rgba(243, 134, 36, 0.1) !important;
+    border-color: var(--aa-primary, #f38624) !important;
+    box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.1) !important;
 }
 .woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__rendered {
     color: #111 !important;
@@ -221,12 +221,12 @@ body .woocommerce-checkout .form-row textarea {
     transition: all 0.3s ease !important;
 }
 #payment ul.payment_methods li:hover {
-    border-color: #f38624 !important;
-    box-shadow: 0 4px 15px rgba(243, 134, 36, 0.05) !important;
+    border-color: var(--aa-primary, #f38624) !important;
+    box-shadow: 0 4px 15px rgba(201, 169, 110, 0.05) !important;
 }
 #payment ul.payment_methods li input[type="radio"] {
     margin-right: 10px !important;
-    accent-color: #f38624 !important;
+    accent-color: var(--aa-primary, #f38624) !important;
 }
 #payment ul.payment_methods li label {
     font-weight: 700 !important;
@@ -255,7 +255,7 @@ body .woocommerce-checkout .form-row textarea {
     margin-top: 15px !important;
 }
 #payment .place-order button.button {
-    background: #f38624 !important;
+    background: var(--aa-primary, #f38624) !important;
     color: #ffffff !important;
     display: flex !important;
     justify-content: center !important;
@@ -269,7 +269,7 @@ body .woocommerce-checkout .form-row textarea {
     border-radius: 12px !important;
     text-decoration: none !important;
     transition: all 0.3s ease !important;
-    box-shadow: 0 4px 12px rgba(243, 134, 36, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(201, 169, 110, 0.25) !important;
     border: none !important;
 }
 #payment .place-order button.button::before {
@@ -285,7 +285,7 @@ body .woocommerce-checkout .form-row textarea {
 #payment .place-order button.button:hover {
     background: #e0771c !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 16px rgba(243, 134, 36, 0.35) !important;
+    box-shadow: 0 6px 16px rgba(201, 169, 110, 0.35) !important;
 }
 
 /* 8. Order Table Specifics (Product Title & Shipping) */
@@ -315,7 +315,7 @@ body .woocommerce-checkout .form-row textarea {
 #shipping_method li input[type="radio"] {
     margin-right: 8px !important;
     margin-top: 0 !important;
-    accent-color: #f38624 !important;
+    accent-color: var(--aa-primary, #f38624) !important;
 }
 #shipping_method li label {
     margin: 0 !important;

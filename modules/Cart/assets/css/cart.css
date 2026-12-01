@@ -152,7 +152,7 @@
     display: block !important;
 }
 .woocommerce table.shop_table.cart td.product-name a:hover {
-    color: #f38624 !important;
+    color: var(--aa-primary, #f38624) !important;
 }
 
 /* Product Price & Subtotal */
@@ -214,7 +214,7 @@
 .aa-qty-btn:hover,
 .elementor-widget-woocommerce-cart .quantity .plus:hover,
 .elementor-widget-woocommerce-cart .quantity .minus:hover {
-    color: #f38624 !important;
+    color: var(--aa-primary, #f38624) !important;
     transform: scale(1.1) !important;
 }
 .woocommerce table.shop_table.cart td.product-quantity input[type=number]::-webkit-inner-spin-button,
@@ -237,7 +237,7 @@
 
 /* Generic Buttons */
 .woocommerce button.button {
-    background: #f38624 !important;
+    background: var(--aa-primary, #f38624) !important;
     color: #fff !important;
     border: none !important;
     border-radius: 8px !important;
@@ -341,7 +341,7 @@ input[name="update_cart"],
 }
 
 .cart-collaterals .cart_totals .checkout-button {
-    background: #f38624 !important;
+    background: var(--aa-primary, #f38624) !important;
     color: #ffffff !important;
     display: flex !important;
     justify-content: center !important;
@@ -355,7 +355,7 @@ input[name="update_cart"],
     border-radius: 12px !important; /* Modern rounded corners */
     text-decoration: none !important;
     transition: all 0.3s ease !important;
-    box-shadow: 0 4px 12px rgba(243, 134, 36, 0.25) !important; /* Tighter shadow */
+    box-shadow: 0 4px 12px rgba(201, 169, 110, 0.25) !important; /* Tighter shadow */
     border: none !important;
 }
 
@@ -373,7 +373,7 @@ input[name="update_cart"],
 .cart-collaterals .cart_totals .checkout-button:hover {
     background: #e0771c !important;
     transform: translateY(-2px) !important;
-    box-shadow: 0 6px 16px rgba(243, 134, 36, 0.35) !important;
+    box-shadow: 0 6px 16px rgba(201, 169, 110, 0.35) !important;
 }
 
 
