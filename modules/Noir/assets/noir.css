@@ -22,7 +22,7 @@ body.aa-noir ::selection { background: var(--at-brass); color: #14110C; }
 body.aa-noir .aa-shop-page, body.aa-noir .aa-shop-content, body.aa-noir .aa-shop-header { background: transparent; color: var(--at-text); }
 body.aa-noir .aa-shop-breadcrumbs, body.aa-noir .aa-shop-breadcrumbs a, body.aa-noir .aa-shop-result-count { color: var(--at-muted); }
 body.aa-noir .aa-shop-breadcrumbs a:hover { color: var(--at-brass); }
-body.aa-noir .aa-widget, body.aa-noir .aa-shop-toolbar, body.aa-noir .aa-shop-no-results { background: var(--at-s1); border: 1px solid var(--at-line); border-radius: var(--at-r); box-shadow: none; color: var(--at-text); }
+body.aa-noir .aa-shop-toolbar, body.aa-noir .aa-shop-no-results { background: var(--at-s1); border: 1px solid var(--at-line); border-radius: var(--at-r); box-shadow: none; color: var(--at-text); }
 body.aa-noir .aa-widget-title { color: var(--at-text); font-family: var(--at-sans); letter-spacing: .12em; }
 body.aa-noir .aa-search-box input, body.aa-noir .aa-select, body.aa-noir .aa-shop-ordering select { background: var(--at-s2); color: var(--at-text); border: 1px solid var(--at-line-2); border-radius: 10px; }
 body.aa-noir .aa-search-box button { color: var(--at-muted); }
@@ -158,3 +158,10 @@ body.aa-noir #place_order, body.aa-noir #place_order *, body.aa-noir .checkout-b
 body.aa-noir .wc-proceed-to-checkout a, body.aa-noir .wc-proceed-to-checkout a *, body.aa-noir .single_add_to_cart_button *,
 body.aa-noir .aa-product-card-v-btn-primary *, body.aa-noir .aa-buy-now-btn * { color: #14110C !important; }
 body.aa-noir #place_order svg, body.aa-noir .checkout-button svg { stroke: #14110C; }
+
+/* shop sidebar: ONE dark panel (the panel is .aa-shop-sidebar-inner), the filter groups inside are plain, not boxes in a white box */
+body.aa-noir .aa-shop-sidebar-inner { background: var(--at-s1); border: 1px solid var(--at-line); border-radius: var(--at-r); box-shadow: none; }
+body.aa-noir .aa-widget { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; color: var(--at-text); }
+body.aa-noir .aa-widget-title { border-bottom-color: var(--at-brass); }
+body.aa-noir .aa-mobile-filter-close { color: var(--at-text); }
+body.aa-noir .aa-filter-list input[type=checkbox], body.aa-noir .aa-filter-list input[type=radio] { accent-color: var(--at-brass); }
